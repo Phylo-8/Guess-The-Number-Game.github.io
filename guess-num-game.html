@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess The Number</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game">
+
+        <div class="tag">✦ NUMBER GAME ✦</div>
+
+        <h1>Let's Play!</h1>
+
+        <p class="info">
+            I'm thinking of a number between 1 and 100.
+            Can you guess it?
+        </p>
+
+        <div class="question">
+            <h2>?</h2>
+            <p>CAN YOU GUESS IT?</p>
+        </div>
+
+        <input type="number" id="user"
+        placeholder="Enter your number">
+
+        <button type="button" onclick="solve()">
+            CHECK MY GUESS →
+        </button>
+
+        <div id="ans"></div>
+
+        <div class="footer">
+            5 CHANCES • GOOD LUCK!
+        </div>
+
+    </div>
+
+    <script>
+
+        var count = 0;
+        var num1 = (count * 7 + 13) % 100 + 1;
+        var chance = 1;
+
+        function solve()
+        {
+            var guess = document.getElementById("user").value;
+
+            if(guess == "")
+            {
+                document.getElementById("ans").innerHTML = "Enter a Number First !!";
+            }
+            else
+            {
+                if(guess == num1)
+                {
+                    document.getElementById("ans").innerHTML = "Correct Guess !! New Number Set !! Try Again !!";
+                    count++;
+                    num1 = (count * 7 + 13) % 100 + 1;
+                    chance = 1;
+                }
+                else
+                {
+                    if(guess > num1)
+                    {
+                        document.getElementById("ans").innerHTML = "Wrong Guess !! Number is Smaller. Chance: " + chance;
+                    }
+                    else
+                    {
+                        document.getElementById("ans").innerHTML = "Wrong Guess !! Number is Bigger. Chance: " + chance;
+                    }
+
+                    chance++;
+                }
+
+                if(chance > 5)
+                {
+                    document.getElementById("ans").innerHTML = "Chances Completed !! Correct Number was " + num1;
+
+                    count++;
+                    num1 = (count * 7 + 13) % 100 + 1;
+                    chance = 1;
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>
